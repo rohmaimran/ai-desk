@@ -103,14 +103,28 @@ export default async function NewsPage({ params }: PageProps) {
                             </h1>
 
                             {/* Summary */}
-                            <div className="prose prose-invert prose-lg max-w-none mb-8">
-                                <p className="text-gray-300 text-lg leading-relaxed">
+                            <div className="mb-8 pb-6 border-b border-white/10">
+                                <p className="text-gray-300 text-xl leading-relaxed font-medium">
                                     {news.summary}
                                 </p>
                             </div>
 
+                            {/* Full Article Content */}
+                            <div className="prose prose-invert prose-lg max-w-none mb-8">
+                                <div className="text-gray-300 leading-relaxed space-y-4">
+                                    {news.content.split('\n\n').map((paragraph, index) => (
+                                        <p key={index} className="text-lg">
+                                            {paragraph}
+                                        </p>
+                                    ))}
+                                </div>
+                            </div>
+
                             {/* Read Original Link */}
                             <div className="pt-6 border-t border-white/10">
+                                <p className="text-gray-400 text-sm mb-4">
+                                    Want to read more? Check out the original article:
+                                </p>
                                 <a
                                     href={news.link}
                                     target="_blank"
