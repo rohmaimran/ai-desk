@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Sparkles, FolderTree } from 'lucide-react';
 import CategoryDrawer from './CategoryDrawer';
-import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -35,12 +34,12 @@ export default function Navigation() {
 
     return (
         <>
-            <nav className="relative z-50 bg-[#4c1d95] dark:bg-black/20 border-b border-purple-950 dark:border-white/10 shadow-lg transition-colors">
+            <nav className="relative z-50 dark:bg-black/20 border-b dark:border-white/10 shadow-lg transition-colors">
                 <div className="max-w-7xl mx-auto px-4 md:px-8">
                     <div className="flex items-center justify-between h-16">
                         {/* Logo */}
-                        <Link href="/" className="flex items-center gap-2 text-white dark:text-white hover:text-purple-200 dark:hover:text-purple-300 transition-colors">
-                            <Sparkles className="w-6 h-6 text-purple-300 dark:text-purple-400" />
+                        <Link href="/" className="flex items-center gap-2 dark:text-white dark:hover:text-purple-300 transition-colors">
+                            <Sparkles className="w-6 h-6 dark:text-purple-400" />
                             <span className="text-xl font-bold">AI News Hub</span>
                         </Link>
 
@@ -52,8 +51,8 @@ export default function Navigation() {
                                     href={link.href}
                                     className={`px-3 py-2 rounded-lg transition-colors ${
                                         isActive(link.href)
-                                            ? 'text-white dark:text-purple-400 bg-purple-700 dark:bg-purple-500/20 font-semibold'
-                                            : 'text-purple-100 dark:text-gray-300 hover:text-white dark:hover:text-white hover:bg-purple-800 dark:hover:bg-white/10'
+                                            ? 'dark:text-purple-400 dark:bg-purple-500/20 font-semibold'
+                                            : 'dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10'
                                     }`}
                                 >
                                     {link.label}
@@ -61,20 +60,18 @@ export default function Navigation() {
                             ))}
                             <button
                                 onClick={() => setCategoryDrawerOpen(true)}
-                                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 dark:bg-purple-600 dark:hover:bg-purple-500 text-white transition-colors"
+                                className="flex items-center gap-2 px-4 py-2 rounded-lg dark:bg-purple-600 dark:hover:bg-purple-500 text-white transition-colors"
                             >
                                 <FolderTree className="w-4 h-4" />
                                 Categories
                             </button>
-                            <ThemeToggle />
                         </div>
 
                         {/* Mobile Menu Button */}
                         <div className="md:hidden flex items-center gap-2">
-                            <ThemeToggle />
                             <button
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                                className="text-white dark:text-white p-2"
+                                className="dark:text-white p-2"
                                 aria-label="Toggle menu"
                             >
                                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -92,8 +89,8 @@ export default function Navigation() {
                                     onClick={() => setMobileMenuOpen(false)}
                                     className={`block px-4 py-2 rounded-lg transition-colors ${
                                         isActive(link.href)
-                                            ? 'text-white dark:text-purple-400 bg-purple-700 dark:bg-purple-500/20 font-semibold'
-                                            : 'text-purple-100 dark:text-gray-300 hover:text-white dark:hover:text-white hover:bg-purple-800 dark:hover:bg-white/10'
+                                            ? 'dark:text-purple-400 dark:bg-purple-500/20 font-semibold'
+                                            : 'dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10'
                                     }`}
                                 >
                                     {link.label}
@@ -104,7 +101,7 @@ export default function Navigation() {
                                     setCategoryDrawerOpen(true);
                                     setMobileMenuOpen(false);
                                 }}
-                                className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 dark:hover:bg-purple-500 text-white transition-colors"
+                                className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-purple-500 text-white transition-colors"
                             >
                                 <FolderTree className="w-4 h-4" />
                                 Categories

@@ -1,38 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-/* Light Theme (Default) */
-:root.light {
-  --background: #fafafa;
-  --foreground: #1a1a1a;
-  --card-bg: #ffffff;
-  --card-border: rgba(0, 0, 0, 0.1);
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a5568;
-  --text-tertiary: #718096;
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --accent-light: #ede9fe;
-  --border: rgba(0, 0, 0, 0.1);
-  --nav-bg: rgba(255, 255, 255, 0.8);
-  --overlay: rgba(0, 0, 0, 0.05);
-  --scene-gradient-start: #e0e7ff;
-  --scene-gradient-end: #f3e8ff;
-}
-
-/* Dark Theme */
-:root.dark {
   --background: #0a0a0a;
   --foreground: #ededed;
   --card-bg: rgba(255, 255, 255, 0.1);
@@ -50,12 +18,11 @@
   --scene-gradient-end: #020617;
 }
 
-/* Fallback for systems without theme class */
-@media (prefers-color-scheme: dark) {
-  :root:not(.light):not(.dark) {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
