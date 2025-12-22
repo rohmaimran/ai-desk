@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
         hostname: 'via.placeholder.com',
       },
     ],
+    unoptimized: true, // Allow any external images
   },
 };
 

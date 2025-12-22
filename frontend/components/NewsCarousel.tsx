@@ -66,7 +66,7 @@ export default function NewsCarousel({ news }: NewsCarouselProps) {
                                     animate={{ y: 0, opacity: 1 }}
                                     transition={{ delay: 0.2 }}
                                 >
-                                    <span className="inline-block bg-purple-500/80 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold text-white mb-4">
+                                    <span className="inline-block bg-purple-600 dark:bg-purple-500/80 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold text-white mb-4">
                                         🔥 Featured
                                     </span>
                                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 line-clamp-2">
@@ -76,9 +76,9 @@ export default function NewsCarousel({ news }: NewsCarouselProps) {
                                         {featuredNews[currentIndex].summary}
                                     </p>
                                     <div className="flex items-center gap-4">
-                                        <span className="text-purple-300 font-medium">{featuredNews[currentIndex].source}</span>
-                                        <span className="text-gray-400">•</span>
-                                        <span className="text-gray-400">Latest AI News</span>
+                                        <span className="text-purple-200 dark:text-purple-300 font-medium">{featuredNews[currentIndex].source}</span>
+                                        <span className="text-gray-300">•</span>
+                                        <span className="text-gray-300">Latest AI News</span>
                                     </div>
                                 </motion.div>
                             </div>
@@ -90,14 +90,14 @@ export default function NewsCarousel({ news }: NewsCarouselProps) {
             {/* Navigation Buttons */}
             <button
                 onClick={goToPrevious}
-                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 backdrop-blur-md p-3 rounded-full transition-all duration-200 z-10"
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 dark:bg-white/10 hover:bg-white/30 dark:hover:bg-white/20 backdrop-blur-md p-3 rounded-full transition-all duration-200 z-10"
                 aria-label="Previous"
             >
                 <ChevronLeft className="w-6 h-6 text-white" />
             </button>
             <button
                 onClick={goToNext}
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 backdrop-blur-md p-3 rounded-full transition-all duration-200 z-10"
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 dark:bg-white/10 hover:bg-white/30 dark:hover:bg-white/20 backdrop-blur-md p-3 rounded-full transition-all duration-200 z-10"
                 aria-label="Next"
             >
                 <ChevronRight className="w-6 h-6 text-white" />
