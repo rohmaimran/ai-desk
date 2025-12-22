@@ -1,0 +1,17 @@
+[phases.setup]
+nixPkgs = ["python311", "curl", "git"]
+
+[phases.install]
+cmds = [
+  "curl -LsSf https://astral.sh/uv/install.sh | sh",
+  "export PATH=\"$HOME/.cargo/bin:$PATH\"",
+  "uv --version",
+  "uv sync --frozen"
+]
+
+[variables]
+PATH = "$HOME/.cargo/bin:$PATH"
+
+[start]
+cmd = "uv run uvicorn main:app --host 0.0.0.0 --port $PORT"
+
